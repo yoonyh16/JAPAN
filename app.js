@@ -1,7 +1,5 @@
-// 연락하기: 받을 이메일 (mailto 사용 시)
-const CONTACT_EMAIL = "yyeohun16@gmail.com";
-// Formspree 사용 시: https://formspree.io 에서 yyeohun16@gmail.com으로 폼 생성 후 발급받은 ID 입력
-const FORMSPREE_FORM_ID = "YOUR_FORM_ID";
+// 연락하기: Resend API (Vercel 배포 시 /api/contact 로 전송 → yyeohun16@gmail.com 수신)
+const CONTACT_API = "/api/contact";
 
 // 일본어 단어 데이터 (일본어, 한국어 뜻)
 const VOCABULARY = [
@@ -295,39 +293,25 @@ async function handleContactSubmit(e) {
   contactSubmit.disabled = true;
   showFormMessage("");
 
-  const useFormspree =
-    FORMSPREE_FORM_ID && FORMSPREE_FORM_ID !== "YOUR_FORM_ID";
-
-  if (useFormspree) {
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone,
-          email,
-          _replyto: email,
-        }),
-      });
-      if (res.ok) {
-        showFormMessage("제출되었습니다. 감사합니다.");
-        contactForm.reset();
-      } else {
-        showFormMessage("제출에 실패했습니다. 잠시 후 다시 시도해 주세요.", true);
-      }
-    } catch (err) {
-      showFormMessage("네트워크 오류입니다. 잠시 후 다시 시도해 주세요.", true);
-    } finally {
-      contactSubmit.disabled = false;
+  try {
+    const res = await fetch(CONTACT_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, phone, email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      showFormMessage("제출되었습니다. 감사합니다.");
+      contactForm.reset();
+    } else {
+      showFormMessage(
+        data.error || "제출에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+        true
+      );
     }
-  } else {
-    const subject = encodeURIComponent("일본어 퀴즈 사이트 문의");
-    const body = encodeURIComponent(
-      `이름: ${name}\n전화번호: ${phone}\n이메일: ${email}`
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    showFormMessage("메일 앱이 열렸습니다. 보내기를 눌러 주세요.");
+  } catch (err) {
+    showFormMessage("네트워크 오류입니다. 잠시 후 다시 시도해 주세요.", true);
+  } finally {
     contactSubmit.disabled = false;
   }
 }

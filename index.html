@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일본어 단어 퀴즈 | 日本語クイズ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <main class="container">
+    <!-- 시작 화면 -->
+    <section id="start-screen" class="screen active">
+      <header class="header">
+        <h1>日本語クイズ</h1>
+        <p class="subtitle">일본어 단어 퀴즈</p>
+      </header>
+      <div class="start-content">
+        <p class="description">일본어 단어의 뜻을 맞춰보세요!</p>
+        <div class="options">
+          <label class="option-label">
+            <span>문제 수</span>
+            <select id="quiz-count">
+              <option value="5">5문제</option>
+              <option value="10" selected>10문제</option>
+              <option value="15">15문제</option>
+              <option value="20">20문제</option>
+            </select>
+          </label>
+          <label class="option-label">
+            <span>퀴즈 방향</span>
+            <select id="quiz-direction">
+              <option value="ja-to-ko">일본어 → 한국어</option>
+              <option value="ko-to-ja">한국어 → 일본어</option>
+            </select>
+          </label>
+        </div>
+        <button id="start-btn" class="btn btn-primary">시작하기</button>
+      </div>
+    </section>
+
+    <!-- 퀴즈 화면 -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <span id="progress-text">1 / 10</span>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div class="question-area">
+        <p id="question-label" class="question-label">이 단어의 뜻은?</p>
+        <p id="question-word" class="question-word"></p>
+      </div>
+      <div id="choices" class="choices"></div>
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn btn-secondary" disabled>다음</button>
+      </div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="result-screen" class="screen">
+      <header class="header">
+        <h1>결과</h1>
+      </header>
+      <div class="result-content">
+        <div id="score-circle" class="score-circle">
+          <span id="score-value">0</span>
+          <span id="score-total">/ 0</span>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <button id="retry-btn" class="btn btn-primary">다시 하기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 연락하기 버튼 (항상 표시) -->
+  <button type="button" id="contact-btn" class="contact-btn" aria-label="연락하기">연락하기</button>
+
+  <!-- 연락하기 모달 -->
+  <div id="contact-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="contact-close" aria-label="닫기">&times;</button>
+      <h2 class="modal-title">연락하기</h2>
+      <form id="contact-form" class="contact-form">
+        <div class="form-group">
+          <label for="contact-name">이름</label>
+          <input type="text" id="contact-name" name="name" required placeholder="이름을 입력하세요">
+        </div>
+        <div class="form-group">
+          <label for="contact-phone">전화번호</label>
+          <input type="tel" id="contact-phone" name="phone" required placeholder="010-0000-0000">
+        </div>
+        <div class="form-group">
+          <label for="contact-email">이메일</label>
+          <input type="email" id="contact-email" name="email" required placeholder="example@email.com">
+        </div>
+        <p id="contact-form-message" class="form-message" aria-live="polite"></p>
+        <button type="submit" id="contact-submit" class="btn btn-primary">제출하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
